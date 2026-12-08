@@ -1,30 +1,80 @@
-<?php
-declare(strict_types=1);
-
-$pageTitle = 'ระบบจัดการสินค้า';
-$products = [
-    ['id' => 1, 'name' => 'คีย์บอร์ด', 'price' => 650.00, 'stock' => 8],
-    ['id' => 2, 'name' => 'เมาส์', 'price' => 290.00, 'stock' => 0],
-    ['id' => 3, 'name' => 'จอภาพ', 'price' => 4200.00, 'stock' => 4],
-];
-?>
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
-    <link rel="stylesheet" href="assets/style.css">
+    <title>Document</title>
 </head>
 <body>
-    <main class="container">
-        <h1><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></h1>
-        <p>Starter Code: ข้อมูลสินค้าอยู่ใน PHP Array ยังไม่เชื่อมฐานข้อมูล</p>
-        <section class="card">
-            <h2>ข้อมูลเริ่มต้น</h2>
-            <p>จำนวนตัวอย่าง: <?= count($products) ?> รายการ</p>
-            <p>ทำตามเอกสาร Workshop เพื่อสร้างตารางและสรุปสินค้า</p>
-        </section>
-    </main>
+    <h1>สวัสดีชาวโลก</h1>
+    <p>นี่คือหน้าเว็บตัวอย่างที่ใช้ภาษา PHP</p>
+    <?php
+        echo "<p>วันนี้วันที่ : " , date("d/m/Y"). "</p>";
+
+        $productsName = "กาแฟเย็น";
+        $productsprice = 50;
+
+        echo "<p>ชื่อสินค้า : $productsName</p>";
+        echo "<p>ราคาสินค้า : $productsprice บาท</p>";
+
+        $name = 'fff';
+        echo '$name';
+        echo '<br>';
+        echo "$name";
+        echo '<br>';
+        echo 'Product: ' . $name;
+        echo "<p></p>";
+
+        $value = 100;
+        var_dump($value);
+        echo '<br>';
+        $value = 99.50;
+        var_dump($value);
+        echo '<br>';
+        $value = 'PHP';
+        var_dump($value);
+        echo gettype("");
+        echo "<p></p>";
+        var_dump(5 == '5');
+        echo "<p></p>";
+        var_dump(5 === '5');
+        $products = ['Keyboard', 'Mouse'];
+
+        $products[] = 'Monitor';
+        $products[1] = 'Wireless Mouse';
+
+        echo '<pre>';
+        print_r($products);
+        echo '</pre>';
+
+        showTitle("ยินดีต้อนรับ");
+        showTitle("โปรโมชั่น");
+        showTitle("สินค้าขายดีประจำเดือน");
+        echo showTitle2("ข่าว");
+        echo showTitle2("ติดต่อเรา");
+
+        function showTitle(string $title)
+        {
+            echo "<h1>$title</h1>";
+        }
+        function showTitle2(string $title):string
+        {
+           return "<h1>$title</h1>";
+        }
+        echo "<hr>";
+        echo "<p>อุณหภูมิในหน่วยเซลเซียส: 25°C</p>";
+        echo "<p>อุณหภูมิในหน่วยฟาเรนไฮต์: " . celciusToFahrenheit(25) . "°F</p>";
+        echo "<hr>";
+        echo "<p>อุณหภูมิในหน่วยฟาเรนไฮต์: 77°F</p>";
+        echo "<p>อุณหภูมิในหน่วยเซลเซียส: " . fahrenheitToCelcius(77) . "°C</p>";
+
+        function celciusToFahrenheit(float $celsius):float {
+            return ($celsius * 9/5) + 32;
+        }
+        function fahrenheitToCelcius(float $fahrenheit):float {
+            return ($fahrenheit - 32) * 5/9;
+        }
+
+    ?>
 </body>
 </html>
